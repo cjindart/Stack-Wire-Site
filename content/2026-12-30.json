@@ -7,7 +7,7 @@
     {
       "id": "ai-policy",
       "kicker": "AI & Policy",
-      "subhead": "Who gets to learn from Claude, and what Claude gets to learn about you",
+      "subhead": "Questions over who trains on Claude, and a chip case in Singapore",
       "stories": [
         {
           "headline": "SpaceX used Claude to improve Grok for more than a year, the New York Times reports",
@@ -39,6 +39,24 @@
             {
               "name": "CNBC",
               "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+            }
+          ]
+        },
+        {
+          "headline": "Singapore charges Megaspeed over 576 servers containing Nvidia chips",
+          "callback": null,
+          "body": [
+            "Singapore police say Megaspeed conspired with another company, Aperia International, to divert 576 servers with Nvidia chips, worth about $161.8 million, to a third company, Superphi. Megaspeed faces two charges, one covering 512 Dell servers and the other 64 Asus servers. All of them contain H800 chips.",
+            "Five people and seven companies have now been charged in the wider case. Megaspeed, Aperia and Superphi did not immediately respond to Al Jazeera's requests for comment, and neither report includes a response from Nvidia."
+          ],
+          "sources": [
+            {
+              "name": "Al Jazeera",
+              "url": "https://aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips"
+            },
+            {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/28/singapore-charges-megaspeed-over-nvidia-server-shipments/"
             }
           ]
         }
