@@ -1,0 +1,24 @@
+name: Was today's edition published?
+
+# The daily run can stop before it reports anything (paused, no GitHub access,
+# waiting on an approval). This runs separately and fails, which makes GitHub
+# send an email, if no good edition exists for today.
+# If you pause the daily run on purpose, disable this workflow too.
+
+on:
+  schedule:
+    - cron: "45 17 * * *" # 9:45am Pacific (10:45am in summer); the daily run starts at 7:30am
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check -- "$(TZ=America/Los_Angeles date +%F)"

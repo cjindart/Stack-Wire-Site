@@ -1,0 +1,206 @@
+{
+  "vol": "I",
+  "no": 1,
+  "date": "WEDNESDAY, DECEMBER 30, 2026",
+  "tagline": "A daily read on AI, software, and the money moving tech",
+  "categories": [
+    {
+      "id": "ai-policy",
+      "kicker": "AI & Policy",
+      "subhead": "Who gets to learn from Claude, and what Claude gets to learn about you",
+      "stories": [
+        {
+          "headline": "SpaceX used Claude to improve Grok for more than a year, the New York Times reports",
+          "callback": null,
+          "body": [
+            "SpaceX engineers used Anthropic's Claude to help improve the rival Grok models for over a year, according to a New York Times report based on internal memos and interviews with more than a dozen current and former employees. One project set out to collect a million Claude coding examples and stopped at 100,000. The Times says SpaceX shut the work down after Anthropic complained last month.",
+            "Elon Musk disputes part of that. He said on X that he cut Claude off himself over \"tainted data,\" and called the amount involved \"microscopic\" next to Grok's roughly 130 trillion training tokens. He did not deny that Claude's answers were used. Anthropic declined to comment to the Times.",
+            "The two companies are also business partners: Anthropic rents computing power from SpaceX for a reported $3 billion or so a month."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation"
+            },
+            {
+              "name": "The Decoder",
+              "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/"
+            }
+          ]
+        },
+        {
+          "headline": "Anthropic is deleting data from a hidden fraud check in its Claude desktop app",
+          "callback": null,
+          "body": [
+            "Anthropic said it is deleting the data gathered by a fraud-prevention test in Claude Desktop, except where it is required to keep it. The company says the test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts, and not on Team or Enterprise accounts.",
+            "The aim was to catch people reselling access to banned users and unsupported regions. Anthropic says the tool did not read chats, documents or anything users typed, and that it will be more open about similar tests in future. Critics were unconvinced: Gergely Orosz, who writes The Pragmatic Engineer, called it \"spyware.\""
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "big-tech",
+      "kicker": "Big Tech",
+      "subhead": "Google loses code, and Apple wins some documents",
+      "stories": [
+        {
+          "headline": "Google calls the theft of Gemini code material, but won't say whether model weights were taken",
+          "callback": null,
+          "body": [
+            "Alphabet told the SEC on Tuesday that an attacker got into a standalone cloud testing environment on December 24 and 25 and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. The way in was a vulnerability involving an employee credential. Google says it blocked the access and has seen no sign of model tampering, insider involvement, or access to customer, user or training data.",
+            "The filing does not say what the code was or whether it included model weights, which would let someone run a copy of the model. Google declined to answer that when CNBC asked.",
+            "The FBI is investigating, according to a Financial Times source cited by The Next Web. The bureau would not confirm it, and nobody has publicly named a suspect."
+          ],
+          "sources": [
+            {
+              "name": "Alphabet 8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001652044/000165204426000091/goog-20261224.htm"
+            },
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/fbi-investigates-google-gemini-code-theft"
+            }
+          ]
+        },
+        {
+          "headline": "Judge orders OpenAI to hand Apple documents, but tells Apple to narrow its searches",
+          "callback": null,
+          "body": [
+            "U.S. District Judge Edward Davila partly granted Apple's request for documents from OpenAI and former Apple executive Tang Tan in its trade-secret lawsuit. They must turn over what turns up under 15 agreed search terms and a list of filenames.",
+            "Apple had proposed 56 terms. The judge sided with the defendants in finding the other 41 too broad, and gave Apple until January 4 to tighten them. The defendants' production is due the same day. They deny wrongdoing and say employees kept Apple files by accident."
+          ],
+          "sources": [
+            {
+              "name": "9to5Mac",
+              "url": "https://9to5mac.com/2026/12/28/apple-wins-document-order-against-openai-but-must-narrow-its-searches/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-ai-tools",
+      "kicker": "Dev & AI Tools",
+      "subhead": "A retention rule catches business customers, and iPhone previews skip the Mac",
+      "stories": [
+        {
+          "headline": "Claude Opus 5.6 comes with 30-day data retention, even for zero-retention customers",
+          "callback": null,
+          "body": [
+            "Businesses that pay for Anthropic's zero data retention need special approval to use Claude Opus 5.6 without having prompts and answers stored for 30 days. The rule covers Anthropic's own platform as well as Amazon, Google and Microsoft's clouds. Consumer plans are unaffected, and Opus 5.5 remains exempt.",
+            "Anthropic says some attacks only become visible across many requests, and that it does not train on the stored data. Customers bound by contracts are stuck: Day.ai's chief executive told The Information he cannot offer the model to hundreds of clients. The alternatives are staying on Opus 5.5 or using a beta system that keeps the data in the customer's own cloud storage."
+          ],
+          "sources": [
+            {
+              "name": "The Decoder",
+              "url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
+            }
+          ]
+        },
+        {
+          "headline": "Codex Cloud can now preview iPhone and iPad apps without a Mac",
+          "callback": null,
+          "body": [
+            "OpenAI added live iPhone and iPad previews to Codex Cloud, so an app appears beside the chat while Codex edits its code. It is available to ChatGPT Plus, Pro and Business users who have Codex Cloud.",
+            "The preview runs in a browser and supports only part of SwiftUI. Building, signing and installing a native app still takes a Mac with Xcode."
+          ],
+          "sources": [
+            {
+              "name": "9to5Mac",
+              "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "kicker": "Money",
+      "subhead": "Chip suppliers become lenders, and Nomura exits a crypto unit",
+      "stories": [
+        {
+          "headline": "Oracle lines up as much as $15.7 billion from Broadcom to buy OpenAI's custom chips",
+          "callback": null,
+          "body": [
+            "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's Jalapeño chips, which it could then lease to OpenAI, according to The Information. Oracle and Broadcom disclosed matching loan terms in separate filings, but neither named the other party or the chips.",
+            "Oracle can draw the money through March 29, 2029, at a fixed 5.5% a year, repaid over five years. It had borrowed nothing under the agreement as of November 30."
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html"
+            }
+          ]
+        },
+        {
+          "headline": "The 15 biggest robotics and physical AI rounds of 2026 add up to about $13.3 billion",
+          "callback": null,
+          "body": [
+            "Six companies raised roughly $1 billion or more, by AI Insider's count, led by Atoms at $1.7 billion and Zipline at $1.5 billion. Ant Group's robotics unit Robbyant is on the list with 6 billion yuan, or about $896 million.",
+            "The tally leaves out self-driving, defense, and rounds the companies have not confirmed. Many of the figures come from the companies themselves."
+          ],
+          "sources": [
+            {
+              "name": "AI Insider",
+              "url": "https://theaiinsider.tech/2026/12/30/physical-ai-funding-year-in-review-2026/"
+            }
+          ]
+        },
+        {
+          "headline": "Nomura agrees to sell its crypto unit Laser Digital to Marex",
+          "callback": null,
+          "body": [
+            "London-based Marex will buy Laser Digital, which offers institutions digital-asset trading, financing and tokenization. The companies did not give a price. The deal needs regulatory approval and is expected to close in the first half of 2027.",
+            "Losses at Laser Digital had pushed Nomura's European business into the red about a year ago. The two firms say they will keep working together and are exploring a wider partnership."
+          ],
+          "sources": [
+            {
+              "name": "Marex",
+              "url": "https://finviz.com/news/436449/marex-agrees-to-acquire-institutional-digital-asset-platform-laser-digital-to-expand-its-prime-services-offering"
+            },
+            {
+              "name": "Bloomberg Law",
+              "url": "https://news.bloomberglaw.com/crypto/nomura-agrees-to-sell-crypto-unit-laser-digital-after-losses"
+            }
+          ]
+        },
+        {
+          "headline": "Translated buys 7.4 billion words of human translation to train its AI",
+          "callback": null,
+          "body": [
+            "Translated bought the data from TAUS to train Lara, its translation model. It spans more than 480 language pairs. The purchase closed in September and covers the data and its rights, not TAUS itself. The price was not disclosed.",
+            "TAUS has sold data to big tech companies before, so it is unclear how exclusive the set is. Translated has not published figures showing how much it improves Lara."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/translated-taus-ai-translation-data"
+            },
+            {
+              "name": "Unite.AI",
+              "url": "https://www.unite.ai/translated-acquires-taus-language-data-lara-ai/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "date": "WEDNESDAY, DECEMBER 30, 2026",
+    "items": []
+  }
+}

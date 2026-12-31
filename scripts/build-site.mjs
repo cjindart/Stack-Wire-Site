@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// Renders content/<date>.json into a self-contained index.html, reusing the
-// same visual design as the original Stack Wire Claude Artifact. Pure
-// templating — no secrets, no network calls. Safe to run anywhere, including
-// locally with no .env at all.
+// Renders every publishable edition in content/ to static pages. Pure
+// templating: no secrets, no network calls.
 //
-// Usage: node scripts/build-site.mjs [YYYY-MM-DD]
-// Output: dist/index.html  (+ copies the matching audio/<slug>.mp3 in if present)
+//   dist/index.html                    the newest edition
+//   dist/editions/<date>/index.html    each edition, at a permanent address
+//   dist/archive/index.html            the list of all editions
+//
+// An edition that fails the checks in lib.mjs is skipped, so one bad file
+// can't take the site down.
 
-import { writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
-import { loadTodaysContent, buildScript } from './lib.mjs';
+import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { loadEditions } from './lib.mjs';
 
 // --- design tokens, copied from the original Stack Wire template ---------
 const TEMPLATE_CSS = `
@@ -33,29 +35,24 @@ const TEMPLATE_CSS = `
   .wrap { max-width: 980px; margin: 0 auto; }
   .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); padding-bottom: 14px; margin-bottom: 6px; }
   .masthead-title { font-family: 'Newsreader', Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 5vw, 3.1rem); margin: 0; display: flex; align-items: center; gap: 12px; }
+  .masthead-title a { color: inherit; text-decoration: none; }
   .masthead-title .dot { color: var(--accent); }
   .masthead-logo { width: 0.72em; height: 0.72em; flex-shrink: 0; }
   .masthead-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); text-align: right; line-height: 1.7; }
   .masthead-tagline { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.1em; padding: 10px 0 22px; border-bottom: 1px solid var(--rule); margin-bottom: 22px; }
-  .listen-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; margin-bottom: 28px; box-shadow: var(--shadow); }
-  .listen-bar--missing { color: var(--ink-faint); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; }
-  .listen-bar audio { width: 100%; }
-  .chapters-toggle { width: 100%; }
-  .chapters-toggle summary { list-style: none; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); cursor: pointer; padding: 4px 0; user-select: none; }
-  .chapters-toggle summary::-webkit-details-marker { display: none; }
-  .chapters-toggle summary::before { content: "▸ "; display: inline-block; transition: transform 0.15s ease; }
-  .chapters-toggle[open] summary::before { transform: rotate(90deg); }
-  .chapters-toggle summary:hover { color: var(--accent-ink); }
-  .chapters { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; padding-top: 8px; }
-  .chapter-btn { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; background: var(--paper); color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 4px; padding: 4px 8px; cursor: pointer; }
-  .chapter-btn:hover { color: var(--accent-ink); border-color: var(--accent); }
-  .listen-note { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; color: var(--ink-faint); width: 100%; }
+  .edition-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; margin-bottom: 28px; }
+  .edition-nav a { padding: 6px 0; }
+  .edition-list { list-style: none; margin: 0; padding: 0; }
+  .edition-list li { padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .edition-list a { font-family: 'Newsreader', serif; font-weight: 600; font-size: 1.32rem; line-height: 1.28; color: var(--ink); }
+  .edition-list .date { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--ink-soft); margin-bottom: 4px; }
+  a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   .edition { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
   .index { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 2px; }
   .index-label { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 8px; }
   .index a { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-soft); text-decoration: none; padding: 6px 0; border-bottom: 1px solid var(--rule); }
   .index .count { color: var(--ink-faint); margin-left: 6px; }
-  @media (max-width: 720px) { .edition { grid-template-columns: 1fr; gap: 24px; } .index { position: static; } }
+  @media (max-width: 720px) { .edition { grid-template-columns: 1fr; gap: 24px; } .index { position: static; } .masthead-meta { text-align: left; } .category-head { flex-wrap: wrap; } }
   section.category { padding-block: 26px; border-bottom: 1px solid var(--rule); }
   section.category:first-child { padding-top: 0; }
   .category-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
@@ -100,16 +97,6 @@ const FAVICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"
   <circle cx="35" cy="20" r="3" fill="#e0973f"/>
 </svg>`;
 const FAVICON_HREF = `data:image/svg+xml,${encodeURIComponent(FAVICON_SVG)}`;
-
-const argDate = process.argv[2];
-const { data, slug } = loadTodaysContent(argDate);
-const { markers } = buildScript(data);
-
-const CHARS_PER_SEC = 14; // rough speaking-rate estimate, for chapter markers only
-const chapters = markers.map((m) => ({ ...m, seconds: Math.round(m.start / CHARS_PER_SEC) }));
-
-const audioPath = `audio/${slug}.mp3`;
-const hasAudio = existsSync(audioPath);
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -163,45 +150,15 @@ function renderArchive(archive) {
   </div>`;
 }
 
-function renderPlayer() {
-  if (!hasAudio) {
-    return `<div class="listen-bar listen-bar--missing">No audio for this edition — text-only today.</div>`;
-  }
-  const chapterButtons = chapters
-    .map((c) => `<button class="chapter-btn" data-seconds="${c.seconds}">${esc(c.label)}</button>`)
-    .join('\n        ');
-  return `
-  <div class="listen-bar">
-    <audio id="sw-audio" controls preload="none" src="${audioPath}"></audio>
-    <details class="chapters-toggle">
-      <summary>Chapters (${chapters.length})</summary>
-      <div class="chapters" id="sw-chapters">
-        ${chapterButtons}
-      </div>
-    </details>
-    <div class="listen-note">Narrated with OpenAI text-to-speech. Chapter jumps are estimated from script length, not exact.</div>
-  </div>
-  <script>
-    (function () {
-      var audio = document.getElementById('sw-audio');
-      var chaptersEl = document.getElementById('sw-chapters');
-      if (!audio || !chaptersEl) return;
-      chaptersEl.addEventListener('click', function (e) {
-        var btn = e.target.closest('.chapter-btn');
-        if (!btn) return;
-        audio.currentTime = Number(btn.dataset.seconds) || 0;
-        audio.play();
-      });
-    })();
-  </script>`;
-}
-
-const html = `<!doctype html>
+// `root` is the relative path back to the top of the site. The site is served
+// from a subfolder on GitHub Pages, so links can't start with "/".
+function renderPage({ root, title, meta, tagline, main }) {
+  return `<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stack Wire</title>
+<title>${esc(title)}</title>
 <link rel="icon" type="image/svg+xml" href="${FAVICON_HREF}">
 <style>
 ${TEMPLATE_CSS}
@@ -210,32 +167,74 @@ ${TEMPLATE_CSS}
 <body>
 <div class="wrap">
   <div class="masthead">
-    <h1 class="masthead-title">${LOGO_SVG}Stack Wire<span class="dot">.</span></h1>
-    <div class="masthead-meta">
-      VOL. ${esc(data.vol)} &middot; NO. ${esc(data.no)}<br>
-      <span id="sw-date">${esc(data.date)}</span>
-    </div>
+    <h1 class="masthead-title">${LOGO_SVG}<a href="${root}">Stack Wire<span class="dot">.</span></a></h1>
+    <div class="masthead-meta">${meta}</div>
   </div>
-  <div class="masthead-tagline">${esc(data.tagline)}</div>
-${renderPlayer()}
+  <div class="masthead-tagline">${esc(tagline)}</div>
+${main}
+  <footer>STACK WIRE — AUTOMATED DAILY BRIEFING</footer>
+</div>
+</body>
+</html>
+`;
+}
+
+function renderEdition(index, root) {
+  const { data } = editions[index];
+  const link = (edition, label) => (edition
+    ? `<a href="${root}editions/${edition.slug}/">${label}</a>` : '');
+  const nav = editions.length > 1 ? `
+  <nav class="edition-nav" aria-label="Editions">
+    ${link(editions[index - 1], '&larr; Older edition')}
+    <a href="${root}archive/">All editions</a>
+    ${link(editions[index + 1], 'Newer edition &rarr;')}
+  </nav>` : '';
+  return renderPage({
+    root,
+    title: `Stack Wire — ${data.date}`,
+    meta: `VOL. ${esc(data.vol)} &middot; NO. ${esc(data.no)}<br>${esc(data.date)}`,
+    tagline: data.tagline,
+    main: `${nav}
   <div class="edition">
-    <nav class="index" aria-label="Today's sections">
-      <div class="index-label">Today</div>
+    <nav class="index" aria-label="Sections">
+      <div class="index-label">In this edition</div>
       ${renderIndex(data.categories)}
     </nav>
     <div class="stories">
 ${data.categories.map(renderCategory).join('\n')}
     </div>
   </div>
-${renderArchive(data.archive)}
-  <footer>STACK WIRE — AUTOMATED DAILY BRIEFING</footer>
-</div>
-</body>
-</html>
-`;
+${data.archive.items.length ? renderArchive(data.archive) : ''}`,
+  });
+}
 
-mkdirSync('dist/audio', { recursive: true });
-writeFileSync('dist/index.html', html);
-if (hasAudio) copyFileSync(audioPath, `dist/${audioPath}`);
+function renderEditionList(root) {
+  const items = [...editions].reverse().map(({ slug, data }) => `
+    <li><span class="date">${esc(data.date)}</span><a href="${root}editions/${slug}/">${esc(data.categories[0].stories[0].headline)}</a></li>`);
+  return renderPage({
+    root,
+    title: 'Stack Wire — All editions',
+    meta: `${editions.length} EDITION${editions.length === 1 ? '' : 'S'}`,
+    tagline: 'All editions',
+    main: `<ul class="edition-list">${items.join('')}\n  </ul>`,
+  });
+}
 
-console.log(`Wrote dist/index.html${hasAudio ? ` and dist/${audioPath}` : ' (no audio yet)'}`);
+const all = loadEditions();
+const editions = all.filter((e) => !e.problems.length);
+for (const { slug, problems } of all.filter((e) => e.problems.length)) {
+  console.warn(`Skipping ${slug}: ${problems.join('; ')}`);
+}
+if (!editions.length) throw new Error('No publishable editions in content/.');
+
+const write = (dir, html) => {
+  mkdirSync(`dist/${dir}`, { recursive: true });
+  writeFileSync(`dist/${dir}index.html`, html);
+};
+
+rmSync('dist', { recursive: true, force: true });
+write('', renderEdition(editions.length - 1, './'));
+write('archive/', renderEditionList('../'));
+editions.forEach((e, i) => write(`editions/${e.slug}/`, renderEdition(i, '../../')));
+
+console.log(`Built ${editions.length} edition(s); newest is ${editions.at(-1).slug}.`);
