@@ -14,7 +14,19 @@ what Stack Wire covers or how it reads.
 5. Commit only that file as `Stack Wire — <today>` and push to `main`. If the
    push is rejected because `main` moved, `git pull --rebase` and push again.
    Never force-push and never edit other files.
-6. Send one notification, as described below.
+6. Wait until the site shows today's edition. Put its `date` value in `DATE` and
+   run this with a 10-minute timeout; it gives up after about 8 minutes:
+
+   ```bash
+   DATE="THURSDAY, DECEMBER 31, 2026"
+   for i in $(seq 1 32); do
+     curl -s -m 10 "https://cjindart.github.io/Stack-Wire-Site/?x=$i$RANDOM" | grep -q "<title>[^<]*$DATE" && echo LIVE && break
+     sleep 15
+   done
+   ```
+
+7. Send one notification, as described below. Say the briefing is ready only if
+   step 6 printed `LIVE`.
 
 ## Research
 
@@ -73,7 +85,7 @@ what Stack Wire covers or how it reads.
 
 ## Notification
 
-Plain text, no markdown. On success, the date, the 4 to 7 biggest headlines as
+Plain text, no markdown. Once the edition is live, the date, the 4 to 7 biggest headlines as
 "•" bullets, then the link:
 
     Stack Wire — December 31, 2026
@@ -84,3 +96,7 @@ Plain text, no markdown. On success, the date, the 4 to 7 biggest headlines as
     Full briefing: https://cjindart.github.io/Stack-Wire-Site/
 
 If the edition was not pushed, say what went wrong and how to fix it.
+
+If it was pushed but never went live, say that the site is still showing an
+older edition, and link to
+https://github.com/cjindart/Stack-Wire-Site/actions for the reason.
