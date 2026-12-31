@@ -1,0 +1,270 @@
+{
+  "vol": "I",
+  "no": 2,
+  "date": "THURSDAY, DECEMBER 31, 2026",
+  "tagline": "A daily read on AI, software, and the money moving tech",
+  "categories": [
+    {
+      "id": "ai-policy",
+      "kicker": "AI & Policy",
+      "subhead": "Security moves to the front, and Congress sets a date",
+      "stories": [
+        {
+          "headline": "Anthropic says security is its top priority for 2027, even if models arrive more slowly",
+          "callback": "Previously: Google disclosed that Gemini code had been stolen. Today: Anthropic's chief executive says attackers failed to get into his company, partly through luck.",
+          "body": [
+            "Dario Amodei wrote on X that Anthropic's security needs to get \"much, much stronger.\" The company has already moved some of its best developers into security work and plans to shift more in January. He gave no budget or headcount.",
+            "Reuters, citing an unnamed source, reported that intruders tried to get into Anthropic around the same time as the Google attack and that nothing appears to have been taken. It could not establish whether the same attacker was behind both.",
+            "Amodei also said he broadly supports laws that would tie the computing power used for AI research to clear security standards, without naming a bill."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/amodei-anthropic-security-top-priority-2027"
+            },
+            {
+              "name": "The Decoder",
+              "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/"
+            },
+            {
+              "name": "SiliconANGLE",
+              "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/"
+            }
+          ]
+        },
+        {
+          "headline": "A researcher says Claude's Mac app sent private chat titles to a fraud-detection firm",
+          "callback": "Previously: Anthropic began deleting data from a hidden fraud check in Claude Desktop. Today: a separate claim concerns an outside supplier, Sift.",
+          "body": [
+            "AI researcher David Bellamy published a saved request, dated September 11, that contains the title of a chat about a health question, its web address, an account ID and device details, but no messages. The Next Web could not verify that the file is unaltered, and it does not show what Sift kept.",
+            "Another user who checked their own Mac found requests to Sift but no private chat titles in the December ones. Anthropic lists Sift as a supplier for fraud and abuse detection. Neither company had responded publicly when The Next Web published."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy"
+            }
+          ]
+        },
+        {
+          "headline": "House Democrats invite five AI chiefs to a February 9 hearing",
+          "callback": null,
+          "body": [
+            "Frank Pallone, the incoming chair of the House Energy and Commerce Committee, has invited Dario Amodei, Sam Altman, Elon Musk, Sundar Pichai and Mark Zuckerberg to testify about AI guardrails.",
+            "Attendance is voluntary and no subpoenas have been issued. GazeWire reports that Anthropic has confirmed Amodei will attend, while the other companies did not respond to requests for comment."
+          ],
+          "sources": [
+            {
+              "name": "GazeWire",
+              "url": "https://gazewire.com/technology-innovation/ai-and-automation/democratic-house-leaders-invite-five-tech-ceos-to-ai-hearing"
+            },
+            {
+              "name": "Particle",
+              "url": "https://particle.news/story/house-energy-and-commerce-chair-schedules-feb-9-hearing-with-top-ai-ceos"
+            }
+          ]
+        },
+        {
+          "headline": "China warns that hackers using AI are draining company bank accounts",
+          "callback": null,
+          "body": [
+            "China's industry ministry said on Thursday that attackers are taking over companies' finance software, which connects directly to their banks, and sending payment orders the banks treat as genuine. It was Beijing's second urgent alert in three days. One Shanghai company lost more than 18 million yuan, about $2.7 million.",
+            "Reuters could not confirm how central AI was to the attacks. The ministry named no attackers and gave no total loss. It advises keeping finance systems off the public internet and restricting access outside working hours."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/china-alert-ai-hackers-company-bank-accounts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "big-tech",
+      "kicker": "Big Tech",
+      "subhead": "Meta's AI chief apologizes, and privacy and encryption settings change",
+      "stories": [
+        {
+          "headline": "Meta AI chief Alexandr Wang apologizes for calling humans \"stupid\" and using a slur",
+          "callback": null,
+          "body": [
+            "The New York Times reported remarks Wang made last summer at a private event for startup founders, where he said AI would be better than people at building businesses and that tech giants could hollow out the economy.",
+            "Wang wrote on X that his language was \"totally dumb and wrong\" and said the excerpts were taken out of context. The Times disputes that, saying its reporter listened to the full recording. The event's host, Neil Mehta, said he had deliberately pushed Wang to be provocative."
+          ],
+          "sources": [
+            {
+              "name": "NBC News",
+              "url": "https://www.nbcnews.com/tech/tech-news/meta-ai-chief-apologizes-r-word-alexandr-wang-humans-stupid-rcna617047"
+            },
+            {
+              "name": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
+            }
+          ]
+        },
+        {
+          "headline": "California's \"do not sell my data\" browser switch takes effect Friday",
+          "callback": null,
+          "body": [
+            "A state law signed in 2025 requires browsers to offer a setting from January 1 that tells websites not to sell or share a user's data. Chrome, Safari and Edge have added it, though most leave it off until the user turns it on. Brave and DuckDuckGo have it on by default.",
+            "Sites are supposed to honor the signal. An audit by webXray found that more than half of nearly 7,000 tested sites ignored it; Google disputes the findings and says it honors opt-outs as required."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/california-browser-law-do-not-sell-switch-chrome-safari"
+            }
+          ]
+        },
+        {
+          "headline": "Google brings post-quantum encryption updates to Android 12 and later",
+          "callback": null,
+          "body": [
+            "Google will make a hybrid post-quantum method the preferred way to exchange keys for secure connections on supported devices, rolling out through January 2027. Support for private post-quantum certificate roots follows in early 2027.",
+            "Users do not need to do anything, but Google is encouraging app developers to update their apps."
+          ],
+          "sources": [
+            {
+              "name": "9to5Google",
+              "url": "https://9to5google.com/2026/12/30/android-quantum-era-security-updates/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-ai-tools",
+      "kicker": "Dev & AI Tools",
+      "subhead": "A key left in public code, and agents that can be forked",
+      "stories": [
+        {
+          "headline": "A key left in public code exposed data on 76,000 Basecamp and HEY accounts",
+          "callback": null,
+          "body": [
+            "37signals says someone used an internal billing key on December 30 to read account details. The company had published the key in public code by mistake, where it sat for more than a year. It was disabled the same day.",
+            "Names, email addresses and plan details were exposed, and for some accounts billing addresses and the last four digits of payment cards. Passwords, full card numbers and customer content were not. Logs go back only about a month, so earlier use cannot be ruled out."
+          ],
+          "sources": [
+            {
+              "name": "37signals",
+              "url": "https://37signals.com/notice/2026-12-30"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/basecamp-data-breach-37signals-public-key"
+            }
+          ]
+        },
+        {
+          "headline": "Google's Antigravity adds forking for remote agent sessions",
+          "callback": null,
+          "body": [
+            "A remote web conversation can now be forked into a new sandbox, so two agents can work in parallel. Google also added richer file previews in the desktop app, live interfaces from MCP tools in remote agents, and plugin syncing between desktop and web. The changes arrived as server-side updates.",
+            "Separately, the Antigravity Android app, launched December 21, has passed 1 million downloads on the Play Store."
+          ],
+          "sources": [
+            {
+              "name": "9to5Google",
+              "url": "https://9to5google.com/2026/12/30/google-antigravity-million-downloads/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "kicker": "Money",
+      "subhead": "Chip listings jump in Hong Kong, and Coinbase counts a costly bug",
+      "stories": [
+        {
+          "headline": "Two Chinese chip designers more than double in their Hong Kong debuts",
+          "callback": null,
+          "body": [
+            "CVA Innovation closed Wednesday about 110% above its offer price and memory chip designer XTX Technology about 114% above. Together they raised HK$973 million, about $124 million.",
+            "Both have only around 10% to 12% of their shares freely trading, and the companies warned of possible sharp price swings. Older AI listings fell the same day, including MiniMax and Zhipu, as lock-ups expired."
+          ],
+          "sources": [
+            {
+              "name": "The Standard",
+              "url": "https://www.thestandard.com.hk/finance/article/352682/Chinese-chip-designers-CVA-Innovation-and-XTX-Technology-surge-on-Hong-Kong-debuts"
+            },
+            {
+              "name": "IBTimes",
+              "url": "https://mx.ibtimes.com/cva-xtx-technology-hong-kong-debut-1813045-9879"
+            }
+          ]
+        },
+        {
+          "headline": "Coinbase puts its Christmas Day theft at $87.5 million",
+          "callback": null,
+          "body": [
+            "Coinbase says an attacker exploited a bug in how it handled Solana deposits, getting fake deposits credited and then withdrawing money. The loss came from the company's own funds, not customers', and Coinbase says its systems were not breached.",
+            "The company has fixed the flaw, added a safeguard that pauses deposits when numbers don't match, and told other exchanges how to close the same gap. It is working with law enforcement and has not named a suspect."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/coinbase-corporate-cash-theft-deposit-bug"
+            }
+          ]
+        },
+        {
+          "headline": "AI companion app Tipsy Chat is valued above $1 billion, Bloomberg reports",
+          "callback": null,
+          "body": [
+            "The Chinese-run app raised about $30 million in a round led by 5Y Capital, doubling its valuation, according to Bloomberg.",
+            "Apple removed it from App Stores in major markets, including the US, in October after scrutiny over sexually suggestive content. It is still available on Android and the web."
+          ],
+          "sources": [
+            {
+              "name": "Bloomberg via Yahoo Finance",
+              "url": "https://finance.yahoo.com/technology/ai/articles/chinese-ai-companion-app-barred-012623439.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "date": "WEDNESDAY, DECEMBER 30, 2026",
+    "items": [
+      {
+        "category": "AI & Policy",
+        "text": "The New York Times reported that SpaceX used Claude to improve Grok for more than a year."
+      },
+      {
+        "category": "AI & Policy",
+        "text": "Anthropic said it was deleting data from a hidden fraud check in Claude Desktop."
+      },
+      {
+        "category": "AI & Policy",
+        "text": "Singapore charged Megaspeed over 576 servers containing Nvidia chips."
+      },
+      {
+        "category": "Big Tech",
+        "text": "Google said code from two Gemini 4 models was stolen."
+      },
+      {
+        "category": "Big Tech",
+        "text": "A judge ordered OpenAI to hand Apple documents, with narrower searches."
+      },
+      {
+        "category": "Dev & AI Tools",
+        "text": "Claude Opus 5.6 arrived with 30-day data retention, even for zero-retention customers."
+      },
+      {
+        "category": "Dev & AI Tools",
+        "text": "Codex Cloud added iPhone and iPad app previews."
+      },
+      {
+        "category": "Money",
+        "text": "Oracle lined up as much as $15.7 billion from Broadcom to buy OpenAI's chips."
+      },
+      {
+        "category": "Money",
+        "text": "Nomura agreed to sell its crypto unit Laser Digital to Marex."
+      }
+    ]
+  }
+}
