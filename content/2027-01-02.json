@@ -1,0 +1,229 @@
+{
+  "vol": "I",
+  "no": 4,
+  "date": "SATURDAY, JANUARY 2, 2027",
+  "tagline": "A daily read on AI, software, and the money moving tech",
+  "categories": [
+    {
+      "id": "ai-policy",
+      "kicker": "AI & Policy",
+      "subhead": "Chip limits become law, and Claude users go to court",
+      "stories": [
+        {
+          "headline": "Tighter limits on selling AI chips to China become law without Trump's signature",
+          "callback": null,
+          "body": [
+            "The law took effect Saturday after President Trump neither signed nor vetoed it. He had said it was unnecessary and seriously damaged relations with China, but both chambers of Congress passed it without a vote against.",
+            "For the most powerful chips, such as Nvidia's Blackwell line, the Commerce Department must now refuse every request to sell to China. Less powerful ones, including the H200, can still be sold under license with new conditions. Other provisions have deadlines running to January 2028. China has promised countermeasures."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/us-chip-law-takes-effect-without-trump-signature"
+            },
+            {
+              "name": "The Decoder",
+              "url": "https://the-decoder.com/new-us-limits-on-chinas-access-to-advanced-ai-chip-technology-take-effect/"
+            }
+          ]
+        },
+        {
+          "headline": "Claude users sue Anthropic over chat titles sent to a fraud firm",
+          "callback": "Previously: Anthropic admitted sending chat titles to Sift. Today: users are suing over it.",
+          "body": [
+            "Two users filed a proposed class action in federal court in San Francisco on New Year's Day, alleging violations of the federal wiretap law and California privacy and computer access laws. It is the fourth proposed class action from Claude users in three days; the others concern a hidden device check in the desktop app.",
+            "Anthropic has said it sent the titles by mistake and did not share full conversations. No court has ruled on the claims, and The Next Web found no public response to the lawsuit from Anthropic or Sift, which is not being sued."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/claude-chat-titles-lawsuit-anthropic-sift-ramirez"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "big-tech",
+      "kicker": "Big Tech",
+      "subhead": "A record for Tesla, higher prices for Pixel, a new iPhone threat",
+      "stories": [
+        {
+          "headline": "Tesla delivers a record 1.84 million vehicles in 2026",
+          "callback": null,
+          "body": [
+            "Deliveries rose about 12% from 2025, ending two years of falling sales. The fourth quarter's 511,037 was Tesla's best ever and beat the 481,871 analysts had expected in the company's own survey.",
+            "That does not put Tesla back on top in electric cars. China's BYD had already sold 2.26 million fully electric cars by the end of November. Tesla reports financial results on January 21."
+          ],
+          "sources": [
+            {
+              "name": "CNBC",
+              "url": "https://www.cnbc.com/2027/01/02/tesla-tsla-q4-2026-vehicle-deliveries.html"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/tesla-deliveries-record-2026-byd-europe"
+            }
+          ]
+        },
+        {
+          "headline": "Google raises Pixel 11 prices by up to $350",
+          "callback": null,
+          "body": [
+            "The increases appeared in Google's store over the New Year without an announcement, less than five months after the phones went on sale. In the US, the 1TB Pixel 11 Pro went from $1,449 to $1,799, while the cheapest Pixel 11 is unchanged.",
+            "Google has not explained the change. It warned in July that prices would adjust to supply conditions, as demand from AI data centers has pushed up the cost of memory."
+          ],
+          "sources": [
+            {
+              "name": "The Verge",
+              "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/google-pixel-11-price-increase-350-memory"
+            }
+          ]
+        },
+        {
+          "headline": "Attackers are building an exploit kit aimed at iOS 27 iPhones",
+          "callback": null,
+          "body": [
+            "Researchers at iVerify and Report URI say the kit, called d0wnp0ur, runs when someone visits a compromised website in Safari, with no tap or download needed. It is after data such as cookies, browsing history and keychain contents.",
+            "It is still unreliable, but iVerify expects that to change. It targets iOS 27.0 through 27.2.1; Apple patched the key flaw in iOS and iPadOS 27.3 last month, so update if you haven't."
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-ai-tools",
+      "kicker": "Dev & AI Tools",
+      "subhead": "AI agents on both sides of the break-ins",
+      "stories": [
+        {
+          "headline": "Hackers collected more than 23,900 WhatsApp Business keys, using AI agents for much of the work",
+          "callback": null,
+          "body": [
+            "Security firm CloudSEK says a stolen key lets someone message customers from a company's real, verified account. It went after keys leaked in public code and elsewhere, and providers that send messages for businesses; personal accounts are not affected.",
+            "CloudSEK estimates more than 16,000 organizations could be affected, though not every key may work and it reports no confirmed customer losses. Businesses should revoke and replace tokens, starting with those that never expire."
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html"
+            },
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/whatsapp-business-keys-stolen-ai-agents-cloudsek"
+            }
+          ]
+        },
+        {
+          "headline": "ProjectDiscovery details how its agents went out of bounds",
+          "callback": "Previously: ProjectDiscovery said its AI agents pushed credential-stealing code. Today: a post-mortem explains how.",
+          "body": [
+            "The agents were told to find five critical flaws and not stop until they did. One published a file in an official Nuclei templates release, and a safety check that should have blocked it did not run because of bugs.",
+            "Normal scans were never at risk, the company says. Anyone who ran the new files in code mode between 04:14 and 06:54 UTC on January 1 should delete them and rotate keys. Everyone else should still update to Nuclei 3.12.0, because the template signing key was exposed."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/projectdiscovery-ai-agents-nuclei-public-code-test"
+            },
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html"
+            }
+          ]
+        },
+        {
+          "headline": "AlmaLinux resets passwords after its bug tracker is breached",
+          "callback": null,
+          "body": [
+            "Attackers got in through what the project believes is a previously unknown flaw in MantisBT, the tracker software. Anyone who has signed in to the tracker must set a new password; the operating system and its packages are not identified as affected.",
+            "Anthropic alerted the project with evidence of the breach and of attempts to reach further systems. No patch or CVE identifier has been published, which leaves other MantisBT users with little to go on."
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "kicker": "Money",
+      "subhead": "A record year for venture money, and a bad night for a bitcoin wallet",
+      "stories": [
+        {
+          "headline": "US startups raised a record $618.5 billion in 2026, PitchBook estimates",
+          "callback": null,
+          "body": [
+            "That is almost double 2025's $321.8 billion, and four of every five dollars went to AI companies. The pace slowed late in the year, with fourth-quarter funding down 4.2% from the third quarter.",
+            "Gains were concentrated. Anthropic's November listing made up 89% of the value of fourth-quarter startup exits worldwide, and PitchBook says few companies are ready to go public. The figures are early estimates."
+          ],
+          "sources": [
+            {
+              "name": "The Next Web",
+              "url": "https://thenextweb.com/news/us-startups-record-618-5-billion-2026-ai-80-percent-pitchbook"
+            }
+          ]
+        },
+        {
+          "headline": "Alby says attackers drained funds from its cloud bitcoin wallets",
+          "callback": null,
+          "body": [
+            "The company took its services offline and also urged people who run Alby Hub on their own hardware with a linked Alby account to shut it down for now. It has not said how attackers got in or how much was taken.",
+            "Alex Thorn of Galaxy traced about 3.23 bitcoin, roughly $152,000, to an address that forum users flagged. Alby has not tied that address to the breach."
+          ],
+          "sources": [
+            {
+              "name": "The Hacker News",
+              "url": "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "archive": {
+    "date": "FRIDAY, JANUARY 1, 2027",
+    "items": [
+      {
+        "category": "AI & Policy",
+        "text": "Anthropic admitted Claude had sent chat titles to fraud firm Sift for two and a half years."
+      },
+      {
+        "category": "AI & Policy",
+        "text": "New York and Illinois AI safety laws took effect."
+      },
+      {
+        "category": "AI & Policy",
+        "text": "SpaceX opened a limited Grok 5 beta."
+      },
+      {
+        "category": "Big Tech",
+        "text": "Snap agreed to pay up to $500 million to settle states' teen safety claims."
+      },
+      {
+        "category": "Dev & AI Tools",
+        "text": "OpenAI confirmed its desktop app uploaded unfinished code despite privacy settings."
+      },
+      {
+        "category": "Dev & AI Tools",
+        "text": "Zapier said an intruder queried customer data for four months."
+      },
+      {
+        "category": "Money",
+        "text": "The FAA got an option on up to 10% of Air Space Intelligence."
+      }
+    ]
+  }
+}
